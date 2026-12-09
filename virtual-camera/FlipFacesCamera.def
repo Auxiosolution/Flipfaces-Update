@@ -1,0 +1,8 @@
+LIBRARY FlipFacesCamera
+EXPORTS
+    DllCanUnloadNow             PRIVATE
+    DllGetClassObject           PRIVATE
+    DllRegisterServer           PRIVATE
+    DllUnregisterServer         PRIVATE
+    FlipFaces_StartVirtualCamera
+    FlipFaces_StopVirtualCamera
