@@ -34,7 +34,7 @@ function ensureBindings() {
   MapViewOfFile = kernel32.func('void * __stdcall MapViewOfFile(void *hFileMappingObject, uint32_t dwDesiredAccess, uint32_t dwFileOffsetHigh, uint32_t dwFileOffsetLow, size_t dwNumberOfBytesToMap)');
   UnmapViewOfFile = kernel32.func('bool __stdcall UnmapViewOfFile(void *lpBaseAddress)');
   CloseHandle = kernel32.func('bool __stdcall CloseHandle(void *hObject)');
-  RtlMoveMemory = kernel32.func('void __stdcall RtlMoveMemory(uint8_t *Destination, const uint8_t *Source, size_t Length)');
+  RtlMoveMemory = kernel32.func('void __stdcall RtlMoveMemory(uintptr_t Destination, const uint8_t *Source, size_t Length)');
 }
 
 class VirtualCamSharedMemory {
@@ -112,8 +112,8 @@ class VirtualCamSharedMemory {
       this.isGlobal = openedGlobal;
 
       const baseAddr = BigInt(typeof view === 'bigint' ? view : koffi.address(view));
-      this.headerPtr = koffi.as(baseAddr, 'uint8_t *');
-      this.payloadPtr = koffi.as(baseAddr + BigInt(HEADER_SIZE), 'uint8_t *');
+      this.headerPtr = baseAddr;
+      this.payloadPtr = baseAddr + BigInt(HEADER_SIZE);
 
       if (initialState !== null) {
         this.writeHeader(initialState);
