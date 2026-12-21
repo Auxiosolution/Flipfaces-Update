@@ -67,7 +67,7 @@ function startCaptureLoop(sourceEl) {
 }
 
 if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-  contextBridge.exposeInMainWorld('flipfacesDesktop', {
+  const desktopBridge = {
     isDesktop: true,
     setOutput: (videoOrCanvasElement) => {
       if (!videoOrCanvasElement) {
@@ -83,7 +83,10 @@ if (window.location.protocol === 'http:' || window.location.protocol === 'https:
       ipcRenderer.on('flipfaces:auth-callback', (_event, payload) => callback(payload));
     },
     getInfo: () => ipcRenderer.invoke('flipfaces:info'),
-  });
+  };
+
+  contextBridge.exposeInMainWorld('flipfacesDesktop', desktopBridge);
+  contextBridge.exposeInMainWorld('zaraDesktop', desktopBridge);
 
   window.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.add('ff-desktop-app');
